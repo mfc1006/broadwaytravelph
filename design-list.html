@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Ideas - Broadway Travel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           RESET & BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #f0f2f5;
+            padding: 40px 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* ============================================
+           PAGE HEADER
+           ============================================ */
+        .page-header {
+            text-align: center;
+            padding: 40px 0 60px;
+            background: linear-gradient(135deg, #00440b, #008040);
+            color: white;
+            border-radius: 16px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+        
+        .page-header .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+        
+        /* ============================================
+           SECTION TITLES
+           ============================================ */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #00440b;
+            margin: 60px 0 30px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #69c6ba;
+            display: inline-block;
+        }
+        
+        .section-subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+        
+        /* ============================================
+           DESIGN CARDS
+           ============================================ */
+        .design-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .design-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .design-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+        
+        .design-card .label {
+            display: inline-block;
+            background: #69c6ba;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .design-card .label.pink {
+            background: #c66995;
+        }
+        
+        .design-card .label.gold {
+            background: #d4a017;
+        }
+        
+        .design-card .label.dark {
+            background: #00440b;
+        }
+        
+        .design-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #222;
+        }
+        
+        .design-card p {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .design-card .preview {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border: 2px dashed #e0e0e0;
+            transition: border-color 0.3s ease;
+        }
+        
+        .design-card .preview:hover {
+            border-color: #69c6ba;
+        }
+        
+        /* ============================================
+           DESIGN COMPONENT STYLES (ALL IN ONE PLACE)
+           ============================================ */
+        
+        /* ----- 1. BUTTONS ----- */
+        .btn-demo {
+            display: inline-block;
+            padding: 12px 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+        
+        .btn-green {
+            background: #00440b;
+            color: white;
+        }
+        .btn-green:hover {
+            background: #69c6ba;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,68,11,0.3);
+        }
+        
+        .btn-pink {
+            background: #c66995;
+            color: white;
+        }
+        .btn-pink:hover {
+            background: #00440b;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(198,105,149,0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: #00440b;
+            border: 2px solid #00440b;
+        }
+        .btn-outline:hover {
+            background: #00440b;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .btn-glow {
+            background: #00440b;
+            color: white;
+            animation: glowPulse 2s infinite;
+        }
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(0,68,11,0.3); }
+            50% { box-shadow: 0 0 30px rgba(0,68,11,0.6), 0 0 60px rgba(0,68,11,0.2); }
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(135deg, #00440b, #69c6ba);
+            color: white;
+        }
+        .btn-gradient:hover {
+            background: linear-gradient(135deg, #69c6ba, #00440b);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(0,68,11,0.3);
+        }
+        
+        /* ----- 2. BANNER STYLES ----- */
+        .banner-demo {
+            width: 100%;
+            padding: 60px 30px;
+            border-radius: 8px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .banner-solid {
+            background: #00440b;
+        }
+        
+        .banner-gradient {
+            background: linear-gradient(135deg, #00440b 0%, #69c6ba 50%, #c66995 100%);
+        }
+        
+        .banner-overlay {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,100 100,0 100,100" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+        
+        .banner-pattern {
+            background: #00440b;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(105,198,186,0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(198,105,149,0.2) 0%, transparent 50%);
+        }
+        
+        .banner-animated {
+            background: linear-gradient(135deg, #00440b, #69c6ba);
+            animation: bannerWave 6s ease-in-out infinite;
+            background-size: 200% 200%;
+        }
+        @keyframes bannerWave {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .banner-demo h4 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .banner-demo p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* ----- 3. TEXT STYLES ----- */
+        .text-demo {
+            padding: 10px 0;
+        }
+        
+        .text-demo .highlight {
+            color: #c66995;
+            font-weight: 700;
+        }
+        
+        .text-demo .highlight-green {
+            color: #00440b;
+            font-weight: 700;
+        }
+        
+        .text-demo .shadow {
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+        }
+        
+        .text-demo .gradient-text {
+            background: linear-gradient(135deg, #00440b, #69c6ba, #c66995);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        
+        .text-demo .big {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .text-demo .small {
+            font-size: 0.8rem;
+            color: #888;
+        }
+        
+        /* ----- 4. BOX/BORDER STYLES ----- */
+        .box-demo {
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .box-shadow {
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            background: white;
+        }
+        
+        .box-shadow-hover {
+            background: white;
+            transition: all 0.3s ease;
+        }
+        .box-shadow-hover:hover {
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            transform: translateY(-5px);
+        }
+        
+        .box-border {
+            border: 3px solid #00440b;
+            background: white;
+        }
+        
+        .box-border-gradient {
+            border: 3px solid transparent;
+            background: white;
+            background-image: linear-gradient(white, white), 
+                              linear-gradient(135deg, #00440b, #69c6ba, #c66995);
+            background-origin: padding-box, border-box;
+            background-clip: padding-box, border-box;
+        }
+        
+        .box-glass {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+        }
+        
+        .box-glass.bg-dark-glass {
+            background: rgba(0,68,11,0.7);
+            backdrop-filter: blur(10px);
+            color: white;
+        }
+        
+        .box-rounded {
+            border-radius: 30px;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        
+        /* ----- 5. IMAGE/VIDEO EFFECTS ----- */
+        .image-effects {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .img-placeholder {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #00440b, #69c6ba);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            transition: all 0.4s ease;
+        }
+        
+        .img-zoom:hover {
+            transform: scale(1.15);
+        }
+        
+        .img-rotate:hover {
+            transform: rotate(10deg) scale(1.05);
+        }
+        
+        .img-glow:hover {
+            box-shadow: 0 0 30px rgba(0,68,11,0.5);
+        }
+        
+        .img-grayscale {
+            filter: grayscale(100%);
+        }
+        .img-grayscale:hover {
+            filter: grayscale(0%);
+        }
+        
+        .img-blur {
+            filter: blur(3px);
+        }
+        .img-blur:hover {
+            filter: blur(0);
+        }
+        
+        .img-border-animated {
+            animation: borderPulse 2s infinite;
+        }
+        @keyframes borderPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0,68,11,0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(0,68,11,0); }
+        }
+        
+        /* ----- 6. CARD/BOX LAYOUTS ----- */
+        .card-demo {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .card-demo:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+        }
+        
+        .card-demo .icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .card-demo h4 {
+            color: #00440b;
+            font-size: 1rem;
+        }
+        
+        .card-demo p {
+            color: #777;
+            font-size: 0.8rem;
+        }
+        
+        /* ----- 7. FOOTER STYLES ----- */
+        .footer-demo {
+            padding: 30px 20px;
+            border-radius: 8px;
+            text-align: center;
+            color: white;
+            width: 100%;
+        }
+        
+        .footer-dark {
+            background: #00440b;
+        }
+        
+        .footer-gradient {
+            background: linear-gradient(135deg, #00440b, #0a5c1a);
+        }
+        
+        .footer-with-lines {
+            background: #00440b;
+            position: relative;
+        }
+        .footer-with-lines::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #69c6ba, #c66995, #69c6ba);
+        }
+        
+        .footer-demo a {
+            color: #69c6ba;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-demo a:hover {
+            color: #c66995;
+        }
+        
+        .footer-demo .social-icons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+        
+        .footer-demo .social-icons span {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            line-height: 40px;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+        .footer-demo .social-icons span:hover {
+            background: #c66995;
+            transform: translateY(-3px);
+        }
+        
+        /* ----- 8. ANIMATIONS ----- */
+        .anim-demo {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .anim-fade-in {
+            animation: fadeIn 2s ease;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        .anim-slide-up {
+            animation: slideUp 1s ease;
+        }
+        @keyframes slideUp {
+            0% { opacity: 0; transform: translateY(50px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        .anim-bounce {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .anim-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .anim-pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .anim-shimmer {
+            background: linear-gradient(90deg, #00440b, #69c6ba, #00440b);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        /* ----- 9. NAVIGATION ----- */
+        .nav-demo {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        
+        .nav-demo a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-demo a:hover {
+            color: #00440b;
+            background: rgba(0,68,11,0.05);
+        }
+        
+        .nav-demo a.active {
+            color: white;
+            background: #00440b;
+        }
+        
+        .nav-demo a.underline-effect {
+            position: relative;
+        }
+        .nav-demo a.underline-effect::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: #c66995;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .nav-demo a.underline-effect:hover::after {
+            width: 80%;
+        }
+        
+        .nav-demo a.pill-effect {
+            border-radius: 30px;
+            padding: 8px 24px;
+        }
+        .nav-demo a.pill-effect:hover {
+            background: #69c6ba;
+            color: white;
+        }
+        
+        /* ----- 10. HERO/BANNER TEXT OVERLAYS ----- */
+        .hero-demo {
+            padding: 50px 30px;
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0,68,11,0.85), rgba(0,68,11,0.6)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="%234CAF50"/><circle cx="20" cy="20" r="15" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="80" r="25" fill="rgba(255,255,255,0.1)"/><circle cx="60" cy="30" r="10" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-demo .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .hero-demo .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        .hero-demo .floating-element:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            bottom: 10%;
+            right: 5%;
+            animation-delay: 2s;
+        }
+        .hero-demo .floating-element:nth-child(3) {
+            width: 50px;
+            height: 50px;
+            top: 50%;
+            left: 80%;
+            animation-delay: 4s;
+        }
+        
+        .hero-demo h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-demo p {
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 768px) {
+            .page-header h1 { font-size: 1.8rem; }
+            .design-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.5rem; }
+            .banner-demo { padding: 40px 20px; min-height: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ============================================
+         PAGE HEADER
+         ============================================ -->
+    <header class="page-header">
+        <h1>🎨 Broadway Travel - Design Ideas</h1>
+        <p>Your visual playground to test and choose "WOW" effects</p>
+        <span class="badge">✨ All components are safe to test • No live files affected</span>
+    </header>
+
+    <!-- ============================================
+         SECTION 1: BUTTONS
+         ============================================ -->
+    <h2 class="section-title">🔘 1. Buttons (Hover to See Effects)</h2>
+    <p class="section-subtitle">Choose your favorite button style for calls-to-action</p>
+
+    <div class="design-grid">
+        <div class="design-card">
+            <span class="label">Classic</span>
+            <h3>Green &amp; Pink Hover</h3>
+            <p>Standard button that changes color on hover</p>
+            <div class="preview">
+                <button class="btn-demo btn-green">Book Now</button>
+                <button class="btn-demo btn-pink">Learn More</button>
+            </div>
+        </div>
+
+        <div class="design-card">
+            <span class="label">Modern</span>
+            <h3>Outline &amp; Glow</h3>
+            <p>Minimal outline or glowing effect</p>
+            <div class="preview">
+                <button class="btn-demo btn-outline">Outline</button>
+                <button class="btn-demo btn-glow">✨ Glow</button>
+            </div>
+        </div>
+
+        <div class="design-card">
+            <span class="label pink">Fancy</span>
+            <h3>Gradient &amp; Lift</h3>
+            <p>Gradient background with 3D hover effect</p>
+            <div class="preview">
+                <button class="btn-demo btn-gradient">🚀 Gradient</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         SECTION 2: BANNER STYLES
+         ============================================ -->
+    <h2 class="section-title">🖼️ 2. Banner Styles</h2>
+    <p class="section-subtitle">Choose how you want your main banner to look</p>
+
+    <div class="design-grid">
+        <div class="design-card">
+            <span class="label dark">Solid</span>
+            <h3>Solid Color</h3>
+            <p>Clean and professional</p>
+            <div class="preview" style="padding:0; border:none; background:transparent;">
+                <div class="banner-demo banner-solid">
+                    <h4>Welcome to Broadway Travel</h4>
+                    <p>Solid green background</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="design-card">
+            <span class="label gold">Gradient</span>
+            <h3>Gradient Blend</h3>
+            <p>Modern color transition</p>
+            <div class="preview" style="padding:0; border:none; background:transparent;">
+                <div class="banner-demo banner-gradient">
+                    <h4>Welcome to Broadway Travel</h4>
+                    <p>Multi-color gradient</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="design-card">
+            <span class="label pink">Animated</span>
+            <h3>Animated Background</h3>
+            <p>Colors shift and move</p>
+            <div class="preview" style="padding:0; border:none; background:transparent;">
+                <div class="banner-demo banner-animated">
+                    <h4>Welcome to Broadway Travel</h4>
+                    <p>Live color animation</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         SECTION 3: TEXT STYLES
+         ============================================ -->
+    <h2 class="section-title">📝 3. Text Styles</h2>
+    <p class="section-subtitle">Make your text pop with these effects</p>
+
+    <div class="design-grid">
+        <div class="design-card">
+            <span class="label">Highlight</span>
+            <h3>Colored Highlights</h3>
+            <p>Emphasize key words</p>
+            <div class="preview text-demo">
+                <p>This is <span class="highlight">highlighted</span> and this is <span class="highlight-green">green</span></p>
+            </div>
+        </div>
+
+        <div class="design-card">
+            <span class="label pink">Gradient</span>
+            <h3>Gradient Text</h3>
+            <p>Colorful and modern</p>
+            <div class="preview text-demo">
+                <p class="gradient-text big">Travel with Passion</p>
+            </div>
+        </div>
+
+        <div class="design-card">
+            <span class="label dark">Shadow</span>
+            <h3>Text Shadow</h3>
+            <p>Adds depth</p>
+            <div class="preview text-demo" style="background:#00440b;">
+                <p class="shadow" style="color:white; font-size:1.4rem; font-weight:700;">Shadow Effect</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         SECTION 4: BOXES & BORDERS
+         ============================================ -->
+    <h2 class="section-title">📦 4. Boxes &amp; Borders</h2>
+    <p class="section-subtitle">Choose card and container styles</p>
+
+    <div class="design-grid">
+        <div class="design-card">
+            <span class="label">Shadow</span>
+            <h3>Soft Shadow</h3>
+            <p>Clean and professional</p>
+            <div class="preview box-demo box-shadow">
+                Content with soft shadow
+            </div>
+        </div>
+
+        <div class="design-card">
+            <span class="label gold">Border</span>
+            <h3>Gradient Border</h3>
+            <p>Colorful outline</p>
+            <div class="preview box-demo box-border-gradient">
+                Gradient border
+            </div>
+        </div>
+
+        <div class="design-card">
+            <span class="label pink">Glass</span>
+            <h3>Glass Effect</h3>
+            <p>Modern frosted look</p>
+            <div class="preview" style="background:linear-gradient(135deg,#00440b,#69c6ba);">
+                <div class="box-demo box-glass bg-dark-glass">
+                    Glass effect on dark background
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         SECTION 5: IMAGE EFFECTS
+         ============================================ -->
+    <h2 class="section-title">🖼️ 5. Image Effects (Hover to See)</h2>
+    <p class="section-subtitle">Make your images interactive</p>
+
+    <div class="design-grid">
+        <div class="design-card">
+            <span class="label">Zoom</span>
+            <h3>Zoom on Hover</h3>
+            <p>Image scales up</p>
+            <div class="preview image-effects">
+                <div class="img-placeholder img-zoom">HOVER</div>
+            </div>
+        </div>
+
+        <div class="design-card">
+            <span class="label pink">Glow</span>
+            <h3>Glow Effect</h3>
+            <p>Light emission on hover</p>
+            <div class="preview image-effects">
+                <div class="img-placeholder img-glow">HOVER</div>
+            </div>
+        </div>
+
+        <div class="design-card">
+            <span class="label gold">Filter</span>
+            <h3>Grayscale to Color</h3>
+            <p>From B&amp;W to full color</p>
+            <div class="preview image-effects">
+                <div class="img-placeholder img-grayscale">HOVER</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         SECTION 6: ANIMATIONS
+         ============================================ -->
+    <h2 class="section-title">🎬 6. Animations</h2>
+    <p class="section-subtitle">Add life to your website with these effects</p>
+
+    <div class="design-grid">
+        <div class="design-card">
+            <span class="label">Fade</span>
+            <h3>Fade In</h3>
+            <p>Smooth appearance</p>
+            <div class="preview anim-demo anim-fade-in">
+                <span style="font-size:2rem;">✨</span>
+                <p>I fade in!</p>
+            </div>
+        </div>
+
+        <div class="design-card">
+            <span class="label pink">Bounce</span>
+            <h3>Bounce</h3>
+            <p>Playful and lively</p>
+            <div class="preview anim-demo anim-bounce">
+                <span style="font-size:2rem;">🏀</span>
+                <p>Bouncy!</p>
+            </div>
+        </div>
+
+        <div class="design-card">
+            <span class="label gold">Shimmer</span>
+            <h3>Shimmer</h3>
+            <p>Light moves across</p>
+            <div class="preview anim-demo">
+                <div class="anim-shimmer">✨ Shimmer Effect</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         SECTION 7: CARDS
+         ============================================ -->
+    <h2 class="section-title">🃏 7. Card Layouts</h2>
+    <p class="section-subtitle">Content cards with hover effects</p>
+
+    <div class="design-grid">
+        <div class="design-card">
+            <span class="label">Lift</span>
+            <h3>Hover Lift</h3>
+            <p>Card rises on hover</p>
+            <div class="preview card-demo">
+                <div class="icon">✈️</div>
+                <h4>Tour Package</h4>
+                <p>Lift effect on hover</p>
+            </div>
+        </div>
+
+        <div class="design-card">
+            <span class="label pink">Shadow</span>
+            <h3>Deep Shadow</h3>
+            <p>Darker shadow on hover</p>
+            <div class="preview" style="padding:0; background:transparent;">
+                <div class="card-demo" style="transition: all 0.3s ease;">
+                    <div class="icon">🏝️</div>
+                    <h4>Island Getaway</h4>
+                    <p>Shadow effect on hover</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         SECTION 8: FOOTER (DYNAMIC HERO STYLE)
+         ============================================ -->
+<h2 class="section-title">📌 8. Footer Styles</h2>
+<p class="section-subtitle">Choose your footer design — including the Dynamic Hero style you loved!</p>
+
+<div class="design-grid">
+    <div class="design-card">
+        <span class="label dark">Classic</span>
+        <h3>Simple Dark Footer</h3>
+        <p>Clean and minimal</p>
+        <div class="preview footer-demo footer-dark">
+            <p>&copy; 2026 Broadway Travel. All rights reserved.</p>
+        </div>
+    </div>
+
+    <div class="design-card">
+        <span class="label gold">Gradient</span>
+        <h3>Gradient Footer</h3>
+        <p>Modern color transition</p>
+        <div class="preview footer-demo footer-gradient">
+            <p>&copy; 2026 Broadway Travel. All rights reserved.</p>
+        </div>
+    </div>
+
+    <div class="design-card">
+        <span class="label pink">✨ YOUR CHOICE</span>
+        <h3>⭐ Dynamic Hero Footer</h3>
+        <p>Premium floating elements + gradient — perfect for a travel agency!</p>
+        <div class="preview" style="padding:0; border:none; background:transparent;">
+            <div class="hero-demo" style="padding:40px 30px; border-radius:12px;">
+                <div class="floating-element"></div>
+                <div class="floating-element" style="width:60px; height:60px; animation-delay:3s;"></div>
+                <div class="floating-element" style="width:40px; height:40px; animation-delay:5s;"></div>
+                <h2 style="font-size:1.6rem;">🌏 Let's Plan Your Next Journey</h2>
+                <p style="font-size:0.9rem;">Follow us for travel inspiration, pilgrimage updates, and exclusive offers</p>
+                <div style="display:flex; gap:15px; justify-content:center; margin:15px 0; position:relative; z-index:2; flex-wrap:wrap;">
+                    <span style="background:rgba(255,255,255,0.15); padding:8px 18px; border-radius:30px; font-size:0.8rem;">📘 Facebook</span>
+                    <span style="background:rgba(255,255,255,0.15); padding:8px 18px; border-radius:30px; font-size:0.8rem;">📸 Instagram</span>
+                    <span style="background:rgba(255,255,255,0.15); padding:8px 18px; border-radius:30px; font-size:0.8rem;">🐦 Twitter</span>
+                    <span style="background:rgba(255,255,255,0.15); padding:8px 18px; border-radius:30px; font-size:0.8rem;">📧 Newsletter</span>
+                </div>
+                <p style="font-size:0.7rem; opacity:0.6; margin-top:10px; position:relative; z-index:2;">&copy; 2026 Broadway Travel. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+         SECTION 9: BANNER DESIGNS (FOR YOUR TOP BANNER)
+         ============================================ -->
+<h2 class="section-title">🎬 9. Top Banner Designs (Keep Your Image, Add WOW!)</h2>
+<p class="section-subtitle">These designs keep your existing background image but add modern effects on top</p>
+
+<div class="design-grid">
+
+    <div class="design-card">
+        <span class="label">Option 1</span>
+        <h3>🎨 Color Overlay + Text Animation</h3>
+        <p>Your image with a colorful gradient overlay and animated text</p>
+        <div class="preview" style="padding:0; border:none; background:transparent; min-height:200px;">
+            <div style="background: linear-gradient(135deg, rgba(0,68,11,0.7), rgba(105,198,186,0.6)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%234CAF50%22/><circle cx=%2230%22 cy=%2230%22 r=%2220%22 fill=%22rgba(255,255,255,0.1)%22/><circle cx=%2270%22 cy=%2270%22 r=%2230%22 fill=%22rgba(255,255,255,0.05)%22/></svg>');
+                 background-size: cover; background-position: center; padding:60px 20px; border-radius:8px; text-align:center; color:white; position:relative; overflow:hidden;">
+                <div style="position:absolute; top:-50%; left:-50%; width:200%; height:200%; background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.1) 0%, transparent 60%); animation: float 8s ease-in-out infinite; pointer-events:none;"></div>
+                <h2 style="position:relative; z-index:2; font-size:2rem; font-weight:700; animation: fadeIn 1.5s ease;">Discover the World</h2>
+                <p style="position:relative; z-index:2; font-size:1.1rem; opacity:0.9; animation: slideUp 1.8s ease;">With God, All Things are Possible</p>
+                <button class="btn-demo btn-gradient" style="position:relative; z-index:2; margin-top:15px; animation: pulse 3s infinite;">Explore Tours →</button>
+            </div>
+        </div>
+        <p style="font-size:0.75rem; color:#888; margin-top:8px;">✅ Keeps your image • Adds gradient overlay • Animated text &amp; button</p>
+    </div>
+
+    <div class="design-card">
+        <span class="label pink">Option 2</span>
+        <h3>✨ Parallax + Floating Elements</h3>
+        <p>Your image with a subtle parallax feel and floating decorative shapes</p>
+        <div class="preview" style="padding:0; border:none; background:transparent; min-height:200px;">
+            <div style="background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,68,11,0.6) 100%), 
+                        url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%2369c6ba%22/><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22rgba(255,255,255,0.05)%22/></svg>');
+                 background-size: cover; background-position: center; padding:60px 20px; border-radius:8px; text-align:center; color:white; position:relative; overflow:hidden;">
+                <div style="position:absolute; top:10%; left:5%; width:60px; height:60px; border-radius:50%; background:rgba(255,255,255,0.08); animation: float 5s ease-in-out infinite; pointer-events:none;"></div>
+                <div style="position:absolute; bottom:15%; right:8%; width:80px; height:80px; border-radius:50%; background:rgba(255,255,255,0.05); animation: float 7s ease-in-out infinite 2s; pointer-events:none;"></div>
+                <div style="position:absolute; top:40%; right:20%; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.06); animation: float 6s ease-in-out infinite 4s; pointer-events:none;"></div>
+                <h2 style="position:relative; z-index:2; font-size:2rem; font-weight:700;">Your Journey Awaits</h2>
+                <p style="position:relative; z-index:2; font-size:1rem; opacity:0.9;">Pilgrimages • Tours • Adventures</p>
+                <div style="position:relative; z-index:2; margin-top:15px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                    <span style="background:rgba(255,255,255,0.15); padding:6px 18px; border-radius:30px; font-size:0.8rem; backdrop-filter:blur(4px);">✈️ Flights</span>
+                    <span style="background:rgba(255,255,255,0.15); padding:6px 18px; border-radius:30px; font-size:0.8rem; backdrop-filter:blur(4px);">🏨 Hotels</span>
+                    <span style="background:rgba(255,255,255,0.15); padding:6px 18px; border-radius:30px; font-size:0.8rem; backdrop-filter:blur(4px);">⛪ Pilgrimages</span>
+                </div>
+            </div>
+        </div>
+        <p style="font-size:0.75rem; color:#888; margin-top:8px;">✅ Keeps your image • Floating elements • Glass-morphism tags</p>
+    </div>
+
+    <!-- ============================================
+         YOUR COMBINED OPTION! (Option 1 + Option 2)
+         ============================================ -->
+    <div class="design-card" style="grid-column: 1 / -1; border: 3px solid #c66995; background: #fff8fa;">
+        <span class="label pink" style="font-size:0.9rem; padding:6px 20px;">⭐ YOUR CHOICE: COMBINED</span>
+        <h3>🎯 Option 1 + Option 2 = DYNAMIC BANNER</h3>
+        <p>Animated text + lively floating elements + gradient overlay — all on your background image!</p>
+        <div class="preview" style="padding:0; border:none; background:transparent; min-height:250px;">
+            <div style="background: linear-gradient(135deg, rgba(0,68,11,0.6), rgba(105,198,186,0.4)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23c66995%22/><circle cx=%2230%22 cy=%2230%22 r=%2225%22 fill=%22rgba(255,255,255,0.1)%22/><circle cx=%2270%22 cy=%2270%22 r=%2235%22 fill=%22rgba(255,255,255,0.05)%22/></svg>');
+                 background-size: cover; background-position: center; padding:70px 20px; border-radius:12px; text-align:center; color:white; position:relative; overflow:hidden; min-height:250px;">
+
+                <!-- LIVELY FLOATING ELEMENTS -->
+                <div style="position:absolute; top:8%; left:3%; width:70px; height:70px; border-radius:50%; background:rgba(255,255,255,0.12); animation: floatLively1 4s ease-in-out infinite; pointer-events:none; box-shadow: 0 0 40px rgba(255,255,255,0.05);"></div>
+                <div style="position:absolute; bottom:12%; right:2%; width:90px; height:90px; border-radius:50%; background:rgba(255,255,255,0.08); animation: floatLively2 5s ease-in-out infinite 1s; pointer-events:none; box-shadow: 0 0 50px rgba(255,255,255,0.03);"></div>
+                <div style="position:absolute; top:45%; right:8%; width:50px; height:50px; border-radius:50%; background:rgba(255,215,0,0.1); animation: floatLively3 3.5s ease-in-out infinite 2s; pointer-events:none; box-shadow: 0 0 30px rgba(255,215,0,0.05);"></div>
+                <div style="position:absolute; bottom:30%; left:10%; width:40px; height:40px; border-radius:50%; background:rgba(198,105,149,0.15); animation: floatLively4 4.5s ease-in-out infinite 0.5s; pointer-events:none; box-shadow: 0 0 30px rgba(198,105,149,0.05);"></div>
+                <div style="position:absolute; top:20%; left:50%; width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,0.06); animation: floatLively5 6s ease-in-out infinite 3s; pointer-events:none; box-shadow: 0 0 20px rgba(255,255,255,0.03);"></div>
+                
+                <!-- ANIMATED TEXT -->
+                <div style="position:relative; z-index:2;">
+                    <h2 style="font-size:2.4rem; font-weight:700; margin-bottom:5px; animation: fadeInDown 1.2s ease;">🌍 Discover the World</h2>
+                    <p style="font-size:1.3rem; opacity:0.95; animation: fadeInUp 1.5s ease 0.3s both; font-weight:300; letter-spacing:1px;">With God, All Things are Possible</p>
+                    <div style="margin-top:20px; animation: fadeIn 1.8s ease 0.6s both;">
+                        <span style="display:inline-block; background:rgba(255,255,255,0.15); padding:8px 22px; border-radius:30px; font-size:0.85rem; backdrop-filter:blur(4px); margin:0 5px;">✈️ Tours</span>
+                        <span style="display:inline-block; background:rgba(255,255,255,0.15); padding:8px 22px; border-radius:30px; font-size:0.85rem; backdrop-filter:blur(4px); margin:0 5px;">⛪ Pilgrimages</span>
+                        <span style="display:inline-block; background:rgba(255,255,255,0.15); padding:8px 22px; border-radius:30px; font-size:0.85rem; backdrop-filter:blur(4px); margin:0 5px;">🌴 Getaways</span>
+                    </div>
+                    <button class="btn-demo btn-gradient" style="margin-top:20px; animation: pulse 2.5s infinite; position:relative; z-index:2;">Explore Now →</button>
+                </div>
+            </div>
+        </div>
+        <p style="font-size:0.85rem; color:#c66995; margin-top:10px; font-weight:600;">✅ YOUR COMBINATION: Animated text + 5 lively floating elements + gradient overlay on your image</p>
+    </div>
+
+</div>
+
+<!-- ============================================
+         SECTION 10: DYNAMIC FOOTER (LIVELY VERSION)
+         ============================================ -->
+<h2 class="section-title">📌 10. Dynamic Footer (Lively Floating Elements)</h2>
+<p class="section-subtitle">Your chosen footer design — now with MORE lively floating elements!</p>
+
+<div class="design-grid">
+    <div class="design-card" style="grid-column: 1 / -1; border: 3px solid #69c6ba; background: #f0fafa;">
+        <span class="label" style="background:#69c6ba; font-size:0.9rem; padding:6px 20px;">⭐ YOUR CHOICE: DYNAMIC FOOTER</span>
+        <h3>🌊 Lively Footer with Floating Elements</h3>
+        <p>Premium footer with animated floating shapes, social links, and a call-to-action</p>
+        <div class="preview" style="padding:0; border:none; background:transparent;">
+            <div class="hero-demo" style="padding:50px 30px; border-radius:12px; background: linear-gradient(135deg, rgba(0,68,11,0.9), rgba(0,68,11,0.7)), url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%2300440b%22/><circle cx=%2220%22 cy=%2220%22 r=%2215%22 fill=%22rgba(105,198,186,0.1)%22/><circle cx=%2280%22 cy=%2280%22 r=%2225%22 fill=%22rgba(198,105,149,0.1)%22/></svg>'); background-size:cover; position:relative; overflow:hidden; min-height:200px;">
+
+                <!-- LIVELY FLOATING ELEMENTS (FOOTER) -->
+                <div style="position:absolute; top:5%; left:2%; width:80px; height:80px; border-radius:50%; background:rgba(105,198,186,0.08); animation: floatLively1 5s ease-in-out infinite; pointer-events:none; box-shadow: 0 0 60px rgba(105,198,186,0.05);"></div>
+                <div style="position:absolute; bottom:10%; right:3%; width:100px; height:100px; border-radius:50%; background:rgba(198,105,149,0.06); animation: floatLively2 6s ease-in-out infinite 1.5s; pointer-events:none; box-shadow: 0 0 70px rgba(198,105,149,0.03);"></div>
+                <div style="position:absolute; top:30%; left:15%; width:50px; height:50px; border-radius:50%; background:rgba(255,215,0,0.06); animation: floatLively3 4s ease-in-out infinite 2.5s; pointer-events:none; box-shadow: 0 0 40px rgba(255,215,0,0.03);"></div>
+                <div style="position:absolute; bottom:25%; right:15%; width:60px; height:60px; border-radius:50%; background:rgba(105,198,186,0.05); animation: floatLively4 5.5s ease-in-out infinite 0.8s; pointer-events:none; box-shadow: 0 0 50px rgba(105,198,186,0.03);"></div>
+                <div style="position:absolute; top:55%; left:5%; width:35px; height:35px; border-radius:50%; background:rgba(255,255,255,0.04); animation: floatLively5 7s ease-in-out infinite 3.5s; pointer-events:none; box-shadow: 0 0 30px rgba(255,255,255,0.02);"></div>
+                <div style="position:absolute; bottom:40%; right:8%; width:45px; height:45px; border-radius:50%; background:rgba(198,105,149,0.04); animation: floatLively1 4.8s ease-in-out infinite 2s; pointer-events:none; box-shadow: 0 0 35px rgba(198,105,149,0.02);"></div>
+
+                <!-- FOOTER CONTENT -->
+                <div style="position:relative; z-index:2; text-align:center;">
+                    <h2 style="font-size:1.8rem; font-weight:700; color:white; margin-bottom:5px; animation: fadeInDown 1.2s ease;">🌏 Let's Plan Your Next Journey</h2>
+                    <p style="font-size:1rem; color:rgba(255,255,255,0.85); margin-bottom:20px; animation: fadeInUp 1.5s ease 0.3s both;">Follow us for travel inspiration, pilgrimage updates, and exclusive offers</p>
+                    
+                    <div style="display:flex; gap:15px; justify-content:center; margin:15px 0; flex-wrap:wrap; animation: fadeIn 1.8s ease 0.6s both;">
+                        <span style="background:rgba(255,255,255,0.12); padding:10px 24px; border-radius:30px; font-size:0.85rem; color:white; backdrop-filter:blur(4px); transition: all 0.3s ease; cursor:default; border:1px solid rgba(255,255,255,0.05);">📘 Facebook</span>
+                        <span style="background:rgba(255,255,255,0.12); padding:10px 24px; border-radius:30px; font-size:0.85rem; color:white; backdrop-filter:blur(4px); transition: all 0.3s ease; cursor:default; border:1px solid rgba(255,255,255,0.05);">📸 Instagram</span>
+                        <span style="background:rgba(255,255,255,0.12); padding:10px 24px; border-radius:30px; font-size:0.85rem; color:white; backdrop-filter:blur(4px); transition: all 0.3s ease; cursor:default; border:1px solid rgba(255,255,255,0.05);">🐦 Twitter</span>
+                        <span style="background:rgba(255,255,255,0.12); padding:10px 24px; border-radius:30px; font-size:0.85rem; color:white; backdrop-filter:blur(4px); transition: all 0.3s ease; cursor:default; border:1px solid rgba(255,255,255,0.05);">📧 Newsletter</span>
+                    </div>
+                    
+                    <p style="font-size:0.75rem; opacity:0.5; margin-top:15px; color:white; animation: fadeIn 2s ease 1s both;">&copy; 2026 Broadway Travel. All rights reserved. | With God, All Things are Possible</p>
+                </div>
+            </div>
+        </div>
+        <p style="font-size:0.85rem; color:#69c6ba; margin-top:10px; font-weight:600;">✅ YOUR CHOICE: 6 lively floating elements + animated text + glass-morphism social links</p>
+    </div>
+</div>
+
+<!-- ============================================
+         SECTION 11: NAVIGATION
+         ============================================ -->
+<h2 class="section-title">🧭 11. Navigation Styles</h2>
+<p class="section-subtitle">Choose your menu style</p>
+
+<div class="design-grid">
+    <div class="design-card">
+        <span class="label">Classic</span>
+        <h3>Simple Nav</h3>
+        <p>Standard hover</p>
+        <div class="preview nav-demo">
+            <a href="#" class="active">Home</a>
+            <a href="#">About</a>
+            <a href="#">Tours</a>
+            <a href="#">Contact</a>
+        </div>
+    </div>
+
+    <div class="design-card">
+        <span class="label pink">Underline</span>
+        <h3>Underline Effect</h3>
+        <p>Line slides under on hover</p>
+        <div class="preview nav-demo">
+            <a href="#" class="underline-effect active">Home</a>
+            <a href="#" class="underline-effect">About</a>
+            <a href="#" class="underline-effect">Tours</a>
+            <a href="#" class="underline-effect">Contact</a>
+        </div>
+    </div>
+
+    <div class="design-card">
+        <span class="label gold">Pill</span>
+        <h3>Pill Buttons</h3>
+        <p>Rounded navigation</p>
+        <div class="preview nav-demo">
+            <a href="#" class="pill-effect active">Home</a>
+            <a href="#" class="pill-effect">About</a>
+            <a href="#" class="pill-effect">Tours</a>
+            <a href="#" class="pill-effect">Contact</a>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+         CONCLUSION
+         ============================================ -->
+<div style="text-align:center; padding:50px 0 30px; border-top:3px solid #e0e0e0; margin-top:40px;">
+    <h2 style="color:#00440b; font-size:1.8rem;">🎯 Your Design Choices — CONFIRMED!</h2>
+    <div style="background:#f8f9fa; border-radius:12px; padding:25px; max-width:700px; margin:20px auto; text-align:left;">
+        <p style="font-size:1.1rem; color:#00440b; font-weight:700;">✅ You chose:</p>
+        <ul style="list-style:none; padding:0; font-size:1rem; line-height:2;">
+            <li>⭐ <strong>Top Banner:</strong> Option 1 + Option 2 COMBINED</li>
+            <li style="padding-left:25px;">→ Animated text (fade in, slide up)</li>
+            <li style="padding-left:25px;">→ 5 lively floating elements with different speeds</li>
+            <li style="padding-left:25px;">→ Gradient overlay on your background image</li>
+            <li style="padding-left:25px;">→ Glass-morphism tags &amp; pulsing button</li>
+            <li>⭐ <strong>Footer:</strong> Dynamic Hero with 6 lively floating elements</li>
+            <li style="padding-left:25px;">→ Social media links with glass effect</li>
+            <li style="padding-left:25px;">→ Animated text and call-to-action</li>
+        </ul>
+    </div>
+    <p style="color:#666; max-width:600px; margin:15px auto;">
+        <strong>Ready to implement these into your real website?</strong><br>
+        Tell me when you're ready, and I'll give you the exact code to copy into your <strong>index.html</strong>!
+    </p>
+    <div style="display:flex; gap:15px; justify-content:center; flex-wrap:wrap;">
+        <span style="background:#00440b; color:white; padding:10px 25px; border-radius:30px; font-weight:600;">✅ Banner: Combined</span>
+        <span style="background:#69c6ba; color:white; padding:10px 25px; border-radius:30px; font-weight:600;">✅ Footer: Dynamic</span>
+        <span style="background:#c66995; color:white; padding:10px 25px; border-radius:30px; font-weight:600;">🚀 Ready to implement!</span>
+    </div>
+</div>
+
+</div>
+
+</body>
+</html>
